@@ -4,6 +4,8 @@
 #include "Warrior.h"
 #include "Wizard.h"
 
+using namespace std;
+
 // Enum - type data, который состоит из набора именованных констант.
 // Его главная цель — сделать код более читаемым, понятным и безопасным, заменяя абстрактные числа понятными словами
 
@@ -23,34 +25,22 @@
 • Легкость правки : значение меняется в одном месте, а не ищется по всему проекту.
 • Безопасность : компилятор не даст сделать опечатку в имени, в отличие от случайной цифры.*/
 
-std::unique_ptr<NPC> CharacterFactory::CreateCharacter(CharacterType type)
+unique_ptr<NPC> CharacterFactory::CreateCharacter(CharacterType type)
 {
     switch (type)
     {
     case CharacterType::Warrior:
-        return std::make_unique<Warrior>();
+        return make_unique<Warrior>();
     case CharacterType::Wizard:
-        return std::make_unique<Wizard>();
+        return make_unique<Wizard>();
     case CharacterType::Paladin:
-        return std::make_unique<Paladin>();
+        return make_unique<Paladin>();
     default:
         return nullptr;
     }
 }
 
-std::unique_ptr<NPC> CharacterFactory::CreateCharacter(short choice)
-{
-    // Допустимые значения: от Warrior (1) до Count (не включая)
-    if (choice < static_cast<short>(CharacterType::Warrior) ||
-        choice >= static_cast<short>(CharacterType::Count))
-    {
-        return nullptr;
-    }
-
-    return CreateCharacter(static_cast<CharacterType>(choice));
-}
-
-std::string_view CharacterFactory::GetName(CharacterType type)
+string_view CharacterFactory::GetName(CharacterType type)
 {
     switch (type)
     {

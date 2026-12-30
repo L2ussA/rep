@@ -19,9 +19,5 @@ class CharacterFactory
 {
 public:
     static std::unique_ptr<NPC> CreateCharacter(CharacterType type);
-
-    // Принимает число из меню, проверяет диапазон и вызывает версию выше.
-    static std::unique_ptr<NPC> CreateCharacter(short choice);
-
     static std::string_view GetName(CharacterType type);
 };

@@ -1,6 +1,8 @@
 #include "Weapon.h"
 
-std::string_view GetWeaponName(WeaponType type)
+using namespace std;
+
+string_view GetWeaponName(WeaponType type)
 {
     switch (type)
     {
@@ -15,7 +17,7 @@ std::string_view GetWeaponName(WeaponType type)
 Weapon CreateWeapon(WeaponType type)
 {
     Weapon weapon;
-    weapon.name = std::string(GetWeaponName(type));
+    weapon.name = string(GetWeaponName(type));
 
     switch (type)
     {

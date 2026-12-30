@@ -153,6 +153,7 @@
     <ClInclude Include="CharacterFactory.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="Evil.h" />
+    <ClInclude Include="GameState.h" />
     <ClInclude Include="NPC.h" />
     <ClInclude Include="Paladin.h" />
     <ClInclude Include="Player.h" />

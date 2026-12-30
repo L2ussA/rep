@@ -3,6 +3,8 @@
 #include <iostream>
 #include <utility>
 
+using namespace std;
+
 Warrior::Warrior()
 {
     className = "Воин";
@@ -11,9 +13,9 @@ Warrior::Warrior()
     armor = 15;
 }
 
-Warrior::Warrior(std::string name, unsigned int targetLvl) : Warrior()
+Warrior::Warrior(string name, unsigned int targetLvl) : Warrior()
 {
-    this->name = std::move(name);
+    this->name = move(name);
 
     while (lvl < static_cast<short>(targetLvl))
         LvlUp();
@@ -21,31 +23,29 @@ Warrior::Warrior(std::string name, unsigned int targetLvl) : Warrior()
 
 void Warrior::Create()
 {
-    std::cout << "Вы создали воина!\n";
-    std::cout << "Задайте имя игрока: ";
-    std::cin >> name;
+    cout << "Вы создали воина!\n";
+    cout << "Задайте имя игрока: ";
+    cin >> name;
 
     if (weapons.empty())
     {
-        std::cout << "Выберите оружие:\n";
+        cout << "Выберите оружие:\n";
 
         // Меню строится перебором enum: новое оружие появится здесь само
         for (short i = static_cast<short>(WeaponType::Fists);
              i < static_cast<short>(WeaponType::Count); ++i)
         {
             const WeaponType type = static_cast<WeaponType>(i);
-            std::cout << i << " - " << GetWeaponName(type)
-                      << " (урон +" << CreateWeapon(type).damage << ")\n";
+            cout << i << " - " << GetWeaponName(type) << " (урон +" << CreateWeapon(type).damage << ")\n";
         }
 
         short choice = 0;
-        std::cout << ">> ";
-        std::cin >> choice;
+        cout << ">> ";
+        cin >> choice;
 
-        if (choice < static_cast<short>(WeaponType::Fists) ||
-            choice >= static_cast<short>(WeaponType::Count))
+        if (choice < static_cast<short>(WeaponType::Fists) || choice >= static_cast<short>(WeaponType::Count))
         {
-            std::cout << "Такого оружия нет, берём кулаки.\n";
+            cout << "Такого оружия нет, берём кулаки.\n";
             choice = static_cast<short>(WeaponType::Fists);
         }
 
@@ -59,19 +59,19 @@ void Warrior::Create()
 void Warrior::GetInfo() const
 {
     NPC::GetInfo();
-    std::cout << "Сила: " << strength << '\n';
+    cout << "Сила: " << strength << '\n';
 }
 
 void Warrior::GetWeapon() const
 {
     if (weapons.empty())
     {
-        std::cout << "Оружие отсутствует.\n";
+        cout << "Оружие отсутствует.\n";
         return;
     }
 
-    std::cout << name << " взял в руки оружие: " << weapons[0].name << '\n';
-    std::cout << "Добавка к урону: " << weapons[0].damage << '\n';
+    cout << name << " взял в руки оружие: " << weapons[0].name << '\n';
+    cout << "Добавка к урону: " << weapons[0].damage << '\n';
 }
 
 void Warrior::Relaculate()
@@ -83,5 +83,5 @@ void Warrior::Relaculate()
 
 Warrior::~Warrior()
 {
-    std::cout << name << " пал смертью храбрых\n";
+    cout << name << " пал смертью храбрых\n";
 }

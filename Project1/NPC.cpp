@@ -1,6 +1,10 @@
 #include "NPC.h"
 
 #include <iostream>
+#include <iomanip>
+#include <windows.h>
+
+using namespace std;
 
 NPC::NPC()
 {
@@ -28,17 +32,43 @@ void NPC::SetHealth(unsigned int health)
 
 void NPC::GetInfo() const
 {
-    std::cout << "Имя: " << name << '\n';
-    std::cout << "Класс: " << className << '\n';
-    std::cout << "Здоровье: " << health << '\n';
-    std::cout << "Урон: " << damage << '\n';
-    std::cout << "Уровень: " << lvl << '\n';
-    std::cout << "Броня: " << armor << '\n';
+    cout << "Имя: " << name << '\n';
+    cout << "Класс: " << className << '\n';
+    cout << "Здоровье: " << health << '\n';
+    cout << "Урон: " << damage << '\n';
+    cout << "Уровень: " << lvl << '\n';
+    cout << "Броня: " << armor << '\n';
+}
+
+void NPC::Save(ostream& file) const
+{
+    file << quoted(name) << '\n' << damage << ' ' << health << ' '
+        << armor << ' ' << lvl << ' ' << '\n';
+}
+
+bool NPC::Load(istream& file)
+{
+    int weaponChoice = 0;
+    long long savedDamage, savedHealth, savedArmor, savedLvl;
+    if (!(file >> quoted(name) >> savedDamage >> savedHealth >> savedArmor >> savedLvl >> weaponChoice))
+        return false;
+
+    if (name.empty() || savedDamage < 0 || savedDamage > 1000000 ||
+        savedHealth < 0 || savedHealth > 1000000 || savedArmor < 0 || savedArmor > 1000000 ||
+        savedLvl < 1 || savedLvl > 32767 || weaponChoice < 1 || weaponChoice > 5)
+        return false;
+
+    damage = static_cast<unsigned int>(savedDamage);
+    health = static_cast<unsigned int>(savedHealth);
+    armor = static_cast<unsigned int>(savedArmor);
+    lvl = static_cast<short>(savedLvl);
+    PrepareCharacter();
+    return true;
 }
 
 void NPC::LvlUp()
 {
-    std::cout << name << " получил новый уровень\n";
+    cout << name << " получил новый уровень\n";
     ++lvl;
     Relaculate();
 }
@@ -60,6 +90,6 @@ void TakeDamage(NPC* npc, unsigned int damage)
     else
         npc->health -= damage;
 
-    std::cout << "Получено урона: " << damage << '\n';
-    std::cout << "Текущее здоровье: " << npc->health << " HP\n";
+    cout << "Получено урона: " << damage << '\n';
+    cout << "Текущее здоровье: " << npc->health << " HP\n";
 }

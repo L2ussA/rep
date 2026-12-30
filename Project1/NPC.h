@@ -12,6 +12,7 @@ protected:
     unsigned int health{ 5 };
     short lvl{ 1 };
     unsigned int armor{ 2 };
+    virtual void PrepareCharacter() = 0;
 
 private:
     bool isEnemy{ true };
@@ -25,6 +26,8 @@ public:
 
     // Каждый игровой класс сам реализует своё создание.
     virtual void Create() = 0;
+    void Save(std::ostream& file) const;
+    bool Load(std::istream& file);
     virtual void GetInfo() const;
 
     void LvlUp();

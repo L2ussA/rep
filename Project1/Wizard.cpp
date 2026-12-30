@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+using namespace std;
+
 Wizard::Wizard()
 {
     className = "Волшебник";
@@ -12,9 +14,9 @@ Wizard::Wizard()
 
 void Wizard::Create()
 {
-    std::cout << "Вы создали волшебника!\n";
-    std::cout << "Задайте имя игрока: ";
-    std::cin >> name;
+    cout << "Вы создали волшебника!\n";
+    cout << "Задайте имя игрока: ";
+    cin >> name;
 
     if (spells.empty())
     {
@@ -31,19 +33,19 @@ void Wizard::Create()
 void Wizard::GetInfo() const
 {
     NPC::GetInfo();
-    std::cout << "Интеллект: " << intellect << '\n';
+    cout << "Интеллект: " << intellect << '\n';
 }
 
 void Wizard::LearnSpell() const
 {
     if (spells.empty())
     {
-        std::cout << "Заклинания отсутствуют.\n";
+        cout << "Заклинания отсутствуют.\n";
         return;
     }
 
-    std::cout << name << " изучил заклинание: " << spells[0].name << '\n';
-    std::cout << "Добавка к урону: " << spells[0].damage << '\n';
+    cout << name << " изучил заклинание: " << spells[0].name << '\n';
+    cout << "Добавка к урону: " << spells[0].damage << '\n';
 }
 
 void Wizard::Relaculate()
@@ -54,5 +56,5 @@ void Wizard::Relaculate()
 
 Wizard::~Wizard()
 {
-    std::cout << name << " испускает дух\n";
+    cout << name << " испускает дух\n";
 }

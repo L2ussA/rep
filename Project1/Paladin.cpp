@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+using namespace std;
+
 Paladin::Paladin()
 {
     className = "Паладин";
@@ -14,9 +16,9 @@ Paladin::Paladin()
 
 void Paladin::Create()
 {
-    std::cout << "Вы создали паладина!\n";
-    std::cout << "Задайте имя игрока: ";
-    std::cin >> name;
+    cout << "Вы создали паладина!\n";
+    cout << "Задайте имя игрока: ";
+    cin >> name;
 
     if (weapons.empty())
     {
@@ -42,8 +44,8 @@ void Paladin::Create()
 void Paladin::GetInfo() const
 {
     NPC::GetInfo();
-    std::cout << "Сила: " << strength << '\n';
-    std::cout << "Интеллект: " << intellect << '\n';
+    cout << "Сила: " << strength << '\n';
+    cout << "Интеллект: " << intellect << '\n';
 }
 
 void Paladin::Relaculate()
@@ -56,5 +58,5 @@ void Paladin::Relaculate()
 
 Paladin::~Paladin()
 {
-    std::cout << name << " отправляется к праотцам\n";
+    cout << name << " отправляется к праотцам\n";
 }

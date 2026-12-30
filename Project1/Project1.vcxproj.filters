@@ -77,5 +77,8 @@
     <ClInclude Include="Enums.h">
       <Filter>Исходные файлы\Classes</Filter>
     </ClInclude>
+    <ClInclude Include="GameState.h">
+      <Filter>Исходные файлы</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
